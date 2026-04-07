@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arsa-face-recognition"
+version = "1.0.0"
+description = "Official Python client for the ARSA Face Recognition API — face detection, recognition, verification, liveness detection, and age/gender estimation."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.7"
+authors = [{name = "ARSA Technology", email = "hello@arsa.technology"}]
+keywords = ["face recognition", "face detection", "face verification", "liveness detection", "age estimation", "gender detection", "biometric", "KYC", "API client"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Security",
+]
+dependencies = ["requests>=2.25.0"]
+
+[project.urls]
+Homepage = "https://faceapi.arsa.technology"
+Documentation = "https://faceapi.arsa.technology/docs"
+Repository = "https://github.com/ARSA-Technology/arsa-face-recognition-libraries"
+Issues = "https://github.com/ARSA-Technology/arsa-face-recognition-libraries/issues"
+
+[tool.setuptools.packages.find]
+include = ["arsa_face_recognition*"]

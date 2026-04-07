@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+venv/
+
+# JavaScript/TypeScript
+node_modules/
+javascript/dist/
+
+# Java
+target/
+*.class
+
+# C#
+bin/
+obj/
+
+# Go
+*.exe
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env

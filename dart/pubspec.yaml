@@ -1,0 +1,16 @@
+name: arsa_face_recognition
+description: >-
+  Official Dart client library for the ARSA Face Recognition API.
+  Provides face recognition, face verification, face liveness detection,
+  and face analytics capabilities.
+version: 1.0.0
+homepage: https://faceapi.arsa.technology
+repository: https://github.com/ARSA-Technology/arsa-face-recognition-dart
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  http: ^1.1.0
+  http_parser: ^4.0.0
+  mime: ^1.0.0

@@ -1,0 +1,12 @@
+{
+  "name": "arsa-kyc-verification-example",
+  "version": "1.0.0",
+  "description": "KYC identity verification using ARSA Face Recognition API",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "arsa-face-recognition": "^1.0.0"
+  }
+}

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Login — ARSA Face Recognition Demo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f1117; color: #e2e8f0; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .container { max-width: 480px; width: 100%; padding: 24px; }
+        h1 { font-size: 24px; margin-bottom: 8px; text-align: center; }
+        .subtitle { color: #8b95a5; text-align: center; margin-bottom: 24px; }
+        .card { background: #1a1f2e; border: 1px solid #2d3548; border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+        video, canvas { width: 100%; border-radius: 8px; background: #000; }
+        canvas { display: none; }
+        .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 12px; transition: background 0.2s; }
+        .btn-primary { background: #3b82f6; color: white; }
+        .btn-primary:hover { background: #2563eb; }
+        .btn-danger { background: #ef4444; color: white; }
+        .btn-danger:hover { background: #dc2626; }
+        .btn-success { background: #10b981; color: white; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .status { margin-top: 16px; padding: 12px; border-radius: 8px; text-align: center; font-size: 14px; display: none; }
+        .status.success { display: block; background: #064e3b; border: 1px solid #10b981; }
+        .status.error { display: block; background: #450a0a; border: 1px solid #ef4444; }
+        .status.info { display: block; background: #1e293b; border: 1px solid #3b82f6; }
+        input { width: 100%; padding: 10px 12px; background: #0f1117; border: 1px solid #2d3548; border-radius: 8px; color: #e2e8f0; font-size: 14px; margin-top: 8px; }
+        label { font-size: 13px; color: #8b95a5; }
+        .config { font-size: 12px; color: #6b7280; margin-top: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Face Login</h1>
+        <p class="subtitle">Webcam-based authentication with ARSA Face Recognition API</p>
+
+        <div class="card">
+            <label>API Key</label>
+            <input type="password" id="apiKey" placeholder="Enter your ARSA API key" />
+            <p class="config">Get a free key at <a href="https://faceapi.arsa.technology/auth/register" style="color: #3b82f6;">faceapi.arsa.technology</a></p>
+        </div>
+
+        <div class="card">
+            <video id="video" autoplay playsinline></video>
+            <canvas id="canvas"></canvas>
+
+            <div id="registerSection">
+                <label>Employee ID</label>
+                <input type="text" id="faceUid" placeholder="e.g., employee_001" />
+                <button class="btn btn-success" onclick="registerFace()">Register Face</button>
+            </div>
+
+            <button class="btn btn-primary" onclick="recognizeFace()">Login with Face</button>
+
+            <div id="status" class="status"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = "https://faceapi.arsa.technology/api/v1";
+        let stream = null;
+
+        // Start webcam
+        async function startCamera() {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: 640, height: 480 } });
+                document.getElementById("video").srcObject = stream;
+            } catch (err) {
+                showStatus("Camera access denied. Please allow camera permissions.", "error");
+            }
+        }
+
+        function captureFrame() {
+            const video = document.getElementById("video");
+            const canvas = document.getElementById("canvas");
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext("2d").drawImage(video, 0, 0);
+            return new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.9));
+        }
+
+        function getApiKey() {
+            const key = document.getElementById("apiKey").value.trim();
+            if (!key) {
+                showStatus("Please enter your API key.", "error");
+                return null;
+            }
+            return key;
+        }
+
+        function showStatus(message, type) {
+            const el = document.getElementById("status");
+            el.textContent = message;
+            el.className = `status ${type}`;
+        }
+
+        async function registerFace() {
+            const apiKey = getApiKey();
+            if (!apiKey) return;
+
+            const faceUid = document.getElementById("faceUid").value.trim();
+            if (!faceUid) {
+                showStatus("Please enter an Employee ID.", "error");
+                return;
+            }
+
+            showStatus("Capturing and registering...", "info");
+
+            try {
+                const blob = await captureFrame();
+                const formData = new FormData();
+                formData.append("face_image", blob, "capture.jpg");
+
+                const resp = await fetch(`${API_BASE}/face_recognition/register_face`, {
+                    method: "POST",
+                    headers: { "x-key-secret": apiKey, "x-face-uid": faceUid },
+                    body: formData,
+                });
+                const data = await resp.json();
+
+                if (resp.ok) {
+                    showStatus(`Registered: ${faceUid}`, "success");
+                } else {
+                    showStatus(data.message || "Registration failed.", "error");
+                }
+            } catch (err) {
+                showStatus(`Error: ${err.message}`, "error");
+            }
+        }
+
+        async function recognizeFace() {
+            const apiKey = getApiKey();
+            if (!apiKey) return;
+
+            showStatus("Recognizing...", "info");
+
+            try {
+                const blob = await captureFrame();
+                const formData = new FormData();
+                formData.append("face_image", blob, "capture.jpg");
+
+                const resp = await fetch(`${API_BASE}/face_recognition/recognize_face`, {
+                    method: "POST",
+                    headers: { "x-key-secret": apiKey },
+                    body: formData,
+                });
+                const data = await resp.json();
+
+                if (resp.ok && data.faces && data.faces.length > 0) {
+                    const face = data.faces[0];
+                    const uid = face.recognition_uidresult;
+                    const conf = face.recognition_confidence;
+
+                    if (uid && uid !== "unknown") {
+                        showStatus(`Welcome back, ${uid}! (confidence: ${(conf * 100).toFixed(1)}%)`, "success");
+                    } else {
+                        showStatus("Face not recognized. Please register first.", "error");
+                    }
+                } else {
+                    showStatus(data.message || "No face detected.", "error");
+                }
+            } catch (err) {
+                showStatus(`Error: ${err.message}`, "error");
+            }
+        }
+
+        // Start camera on load
+        startCamera();
+    </script>
+</body>
+</html>

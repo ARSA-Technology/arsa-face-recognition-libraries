@@ -1,0 +1,32 @@
+{
+  "name": "arsa/face-recognition",
+  "description": "Official PHP client for ARSA Face Recognition API — face detection, recognition, verification, liveness detection, and age/gender estimation.",
+  "type": "library",
+  "license": "MIT",
+  "minimum-stability": "stable",
+  "require": {
+    "php": ">=8.0",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "ARSA\\FaceRecognition\\": "src/"
+    }
+  },
+  "keywords": [
+    "face-recognition",
+    "face-detection",
+    "face-verification",
+    "liveness-detection",
+    "biometric",
+    "arsa"
+  ],
+  "authors": [
+    {
+      "name": "ARSA Technology",
+      "email": "hello@arsa.technology"
+    }
+  ],
+  "homepage": "https://github.com/ARSA-Technology/arsa-face-recognition-libraries"
+}

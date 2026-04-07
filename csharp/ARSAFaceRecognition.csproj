@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>ARSAFaceRecognition</RootNamespace>
+
+    <!-- NuGet Package Metadata -->
+    <PackageId>ARSAFaceRecognition</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>ARSA Technology</Authors>
+    <Company>ARSA Technology</Company>
+    <Description>Official .NET client library for the ARSA Face Recognition API. Provides face recognition, face verification, face liveness detection, and face analytics capabilities.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://faceapi.arsa.technology</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ARSA-Technology/arsa-face-recognition-dotnet</RepositoryUrl>
+    <PackageTags>face-recognition;face-detection;face-verification;liveness-detection;face-analytics;biometrics;arsa</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>
